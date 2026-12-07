@@ -1,0 +1,25 @@
+SMART TROLLEY 101
+
+1. Extract the ZIP into a folder and open PowerShell in that folder.
+2. Install the PDF package once:
+   py -m pip install reportlab
+3. To try the dashboard and create PDFs without sending email:
+   py trolley-server.py
+   Open http://localhost:8000 in desktop Chrome or Edge.
+   Click Run demo, then Generate bill and Download PDF.
+
+To email real receipts automatically:
+1. Enable 2-Step Verification on the Gmail account you will send from.
+2. Create an app password at https://myaccount.google.com/apppasswords
+3. Stop the server with Ctrl+C if it is running, then start it again:
+   py trolley-server.py --enable-email
+4. Enter the sender's Gmail address and the app password at the prompts.
+   The password entry is hidden. Keep the window open while using the trolley.
+5. Close Arduino IDE's Serial Monitor, click Connect Uno in the dashboard,
+   and choose the trolley's COM port. Scan a product and click Generate bill.
+   A real bill goes to satishkedarisetti140@gmail.com with the PDF attached.
+   Demo bills never send mail.
+
+Keep the HTML and Python files in the same folder. The dashboard uses the
+existing Arduino sketch. If it reports an incomplete cart, reset the cart
+with keypad 4 and scan the products again before generating the bill.
